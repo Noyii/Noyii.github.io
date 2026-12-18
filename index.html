@@ -208,6 +208,32 @@
             display: none;
         }
 
+        .pub-intro {
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: #8a8f98;
+            margin-bottom: 4px;
+        }
+
+        .pub-intro a {
+            color: inherit;
+            text-decoration: underline;
+            text-decoration-color: #c9ccd2;
+            text-underline-offset: 3px;
+        }
+
+        .pub-intro a:hover {
+            color: #0066cc;
+            text-decoration-color: currentColor;
+        }
+
+        .pub-intro b {
+            font-weight: 600;
+            color: #6f747d;
+        }
+
         .paper-item {
             padding: 16px 0;
             line-height: 1.6;
@@ -368,6 +394,22 @@
 
         body.dark-mode .clustrmaps-wrap {
             border-top-color: #2f3440;
+        }
+
+        body.dark-mode .pub-intro {
+            color: #7d8492;
+        }
+
+        body.dark-mode .pub-intro b {
+            color: #9aa1ae;
+        }
+
+        body.dark-mode .pub-intro a {
+            text-decoration-color: #444a55;
+        }
+
+        body.dark-mode .pub-intro a:hover {
+            color: #8ab4ff;
         }
 
         body.dark-mode .paper-item a {
@@ -533,6 +575,9 @@
         <h2 id="pubHeading">Selected Publications</h2>
         <button class="news-toggle pub-toggle" id="pubToggle" type="button" aria-expanded="false">Show all works</button>
     </div>
+    <p class="pub-intro">
+        TL;DR: I scaled MaskGIT-style masked generative models to SDXL-level text-to-image quality (<a href="https://arxiv.org/abs/2410.08261"><b>Meissonic</b></a>), extended it into a unified model that both generates and understands (<a href="https://arxiv.org/abs/2505.23606"><b>Muddit</b></a>), improved these models with preference optimization (<a href="https://arxiv.org/abs/2605.04653"><b>TGO</b></a>) and test-time scaling (<a href="https://arxiv.org/abs/2602.01842"><b>Prism</b></a>), and carried the family to video with a one-step generator (<a href="https://arxiv.org/abs/2612.06298"><b>Mei</b></a>). The road, and where it leads, is charted in <a href="https://arxiv.org/abs/2510.20668"><b>From Masks to Worlds</b></a>.
+    </p>
     <!-- To change what is shown by default: papers with class "pub-extra" only appear after "Show all works". -->
     <div class="pub-list" id="pubList">
 
