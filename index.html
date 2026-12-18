@@ -186,50 +186,53 @@
             min-width: 70px;
         }
         
-        .paper-item {
+        .pub-header {
             display: flex;
-            gap: 25px;
-            margin-bottom: 35px;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #eee;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            margin-top: 42px;
+            margin-bottom: 16px;
         }
-        
-        .paper-item:last-child {
-            border-bottom: none;
+
+        .pub-header h2 {
+            margin: 0;
         }
-        
-        .paper-image {
+
+        .pub-toggle {
+            margin-top: 0;
             flex-shrink: 0;
-            width: 120px;
         }
-        
-        .paper-image img {
-            width: 100%;
-            height: auto;
-            border-radius: 4px;
+
+        .pub-list:not(.show-all) .pub-extra {
+            display: none;
         }
-        
-        .paper-content {
-            flex: 1;
+
+        .paper-item {
+            padding: 16px 0;
+            line-height: 1.6;
         }
-        
-        .paper-title {
-            font-weight: 700;
-            margin-bottom: 8px;
-            font-size: 15px;
-            line-height: 1.5;
+
+        .paper-with-image {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
         }
-        
-        .paper-info {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 6px;
+
+        .paper-thumb {
+            width: 100px;
+            height: 100px;
+            flex-shrink: 0;
+            margin-top: 4px;
         }
-        
-        .paper-authors {
-            font-size: 13px;
-            color: #666;
-            margin-bottom: 10px;
+
+        .paper-item a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .paper-item a:hover {
+            text-decoration: underline;
         }
         
         .paper-description {
@@ -245,7 +248,6 @@
         
         .paper-links a {
             color: #0066cc;
-            margin-right: 15px;
             text-decoration: none;
         }
         
@@ -368,6 +370,10 @@
             border-top-color: #2f3440;
         }
 
+        body.dark-mode .paper-item a {
+            color: #8ab4ff;
+        }
+
         body.dark-mode .profile-caption {
             color: #a7adb8;
         }
@@ -386,14 +392,6 @@
                 width: 100%;
             }
             
-            .paper-item {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .paper-image {
-                width: 100%;
-            }
 
             .theme-toggle {
                 top: 10px;
@@ -411,10 +409,12 @@
             <div class="profile-info">
                 <h1>Jinbin Bai</h1>
                 <p class="intro-text">
-                    Jinbin is a Ph.D. Student in Computer Science at National University of Singapore. He received his B.S. in Computer Science from Nanjing University. His research focuses on masked generative modeling, unified multimodal generation, and interactive world models, with an emphasis on building visual-prior-driven systems for content creation and long-horizon generative intelligence (with memory). He works with <a href="https://scholar.google.com/citations?user=DNuiPHwAAAAJ">Prof. Shuicheng Yan</a> and <a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ">Prof. Ming-Hsuan Yang</a>.
+                    Jinbin is a Ph.D. Student in Computer Science at National University of Singapore. He received his B.S. in Computer Science as Outstanding Graduate from Nanjing University. His research focuses on masked generative modeling, unified multimodal generation, and interactive video world models, with an emphasis on building visual-prior-driven systems for content creation and long-horizon generative intelligence (with memory). 
+                    He works with <a href="https://scholar.google.com/citations?user=DNuiPHwAAAAJ">Prof. Shuicheng Yan</a> and <a href="https://scholar.google.com/citations?user=p9-ohHsAAAAJ">Prof. Ming-Hsuan Yang</a>.
                 </p>
                 <p class="intro-text">
-                    <em>"I am trying to find ways to build interactive video world models and algorithms for content creation. I want to build the world with visual prior, though i sadly agree that the language prior dominates current unified models."</em>
+                    <em>"I am trying to find ways to build interactive video models and algorithms for content creation. I want to build the world with visual prior, though i sadly agree that the language prior dominates current intelligence."</em>
+                    <!-- Building real-time video generation on consumer GPUs! -->
                 </p>
                 <p class="intro-text-color">
                     <em>Generative, Multimodal, Interactive. -> Intelligence (w. Memory)</em>
@@ -445,6 +445,10 @@
 
         <h2>News</h2>
         <div class="news-container">
+            <div class="news-item">
+                <span class="news-date"><b>2026-12</b></span>
+                <span>Two papers accepted to <em>ICLR 2027</em>, see you in San Francisco, United States!</span>
+            </div>
             <div class="news-item">
                 <span class="news-date"><b>2026-04</b></span>
                 <span>Three papers accepted to <em>ICML 2026</em>, see you in Seoul, South Korea!</span>
@@ -525,376 +529,109 @@
                         </ul>
                     </details> -->
 
-    <h2>Selected Publications</h2>
+    <div class="pub-header">
+        <h2 id="pubHeading">Selected Publications</h2>
+        <button class="news-toggle pub-toggle" id="pubToggle" type="button" aria-expanded="false">Show all works</button>
+    </div>
+    <!-- To change what is shown by default: papers with class "pub-extra" only appear after "Show all works". -->
+    <div class="pub-list" id="pubList">
 
-         <table
-                        style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
+        <div class="paper-item">
+            <b>DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator</b><br>
+            <strong>Jinbin Bai</strong>, Yuanzhi Zhu, Zheng Lu, Aosong Feng, Zijian Zhou, Jason Li, Ming-Hsuan Yang<br>
+            <em>International Conference on Learning Representations (<strong>ICLR</strong>) 2027</em><br>
+            <a href="https://arxiv.org/abs/2612.06298">[Paper]</a>
+            <a href="https://huggingface.co/MeissonFlow/Mei">[Model]</a>
+            <a href="https://github.com/viiika/DDMD-V">[Code]</a><br>
+            Mei (Official Meissonic III) is a one-step video generator distilled from a uniform discrete diffusion video model using the DDMD-V method. It matches the 50-step teacher's VBench quality while enabling over 50 frames per second on a single H200 GPU.
+        </div>
 
-                        <tbody>
-                            <tr style="border-width: 1px">
-                                <!-- <td style="border: 0px; padding: 20px">
-                                    <img src="paper/Prism.png" alt="guide"
-                                       style=" width: 100px; margin-top: 8px">
-                                </td> -->
-                                <td style="border: 0px; padding: 20px">
-                                    <div class="table-responsive">
-                                        <table style="width: 100%;" class="table">
-                                            <tbody>
-                                                <tr>
-                                                    <td style="width: 100%; text-align: left; border: 0px">
-                                                        <p>
-                                                            <br>
-                                                            <b>Threshold-Guided Optimization for Visual Generative Models</b>
-                                                            <br>
-                                                            <strong>Jinbin Bai</strong>, Yu Lei, Qingyu Shi, Aosong Feng, Yi Xin, Zhuoran Zhao, Fei Shen, Kaidong Yu, Xiangtai Li
-                                                            <br>
-                                                            <em>International Conference on Machine Learning (<strong>ICML</strong>) 2026</em>
-                                                            <br>
-                                                            <a href="https://arxiv.org/abs/2605.04653">[Paper]</a>
-                                                            <a href="https://github.com/viiika/Meissonic">[Code]</a>
-                                                            <a
-                                                            href="https://mp.weixin.qq.com/s/eM-Q7WV7c25mzi1krmLZsA">[Media_Report_CN]</a>
+        <div class="paper-item pub-extra">
+            <b>Threshold-Guided Optimization for Visual Generative Models</b><br>
+            <strong>Jinbin Bai</strong>, Yu Lei, Qingyu Shi, Aosong Feng, Yi Xin, Zhuoran Zhao, Fei Shen, Kaidong Yu, Xiangtai Li<br>
+            <em>International Conference on Machine Learning (<strong>ICML</strong>) 2026</em><br>
+            <a href="https://arxiv.org/abs/2605.04653">[Paper]</a>
+            <a href="https://github.com/viiika/Meissonic">[Code]</a>
+            <a href="https://mp.weixin.qq.com/s/eM-Q7WV7c25mzi1krmLZsA">[Media_Report_CN]</a><br>
+            A preference optimization method that does not require paired preference data. Works well for both image and text generation and can be applied to multiple generation paradigms, including diffusion and masked diffusion!
+        </div>
 
-                                                            <br>
-                                                            A preference optimization method that does not require paired preference data. Works well for both image and text generation and can be applied to multiple generation paradigms, including diffusion and masked diffusion!
-                                                            <br>
-                                                        </p>
-                                                    </td>
-                                                    <td style="width: 10px;border: 0px">
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
+        <div class="paper-item">
+            <b>Prism: Efficient Test-Time Scaling via Hierarchical Search and Self-Verification for Discrete Diffusion Language Models</b><br>
+            <strong>Jinbin Bai</strong>, Yixuan Li, Yuchen Zhu, Yi Xin, Qingyu Shi, Aosong Feng, Xiaohong Liu, Molei Tao, Jianru Xue, Xiangtai Li, Ming-Hsuan Yang<br>
+            <em>International Conference on Machine Learning (<strong>ICML</strong>) 2026</em><br>
+            <a href="https://arxiv.org/abs/2602.01842">[Paper]</a>
+            <a href="https://github.com/viiika/Prism">[Code]</a>
+            <a href="https://mp.weixin.qq.com/s/ADd96lqUpkKYRyeBUk4GUA">[Media_Report_CN]</a><br>
+            An efficient test-time-scaling method by pruning with self-verifier and branching with remasking for masked diffusion models to unlock their full generative potential. Works well for both image generation and text generation!
+        </div>
 
-                    </table>
+        <div class="paper-item">
+            <b>From Masks to Worlds: A Hitchhiker’s Guide to World Models</b><br>
+            <strong>Jinbin Bai</strong>, Yu Lei, Hecong Wu, Yuchen Zhu, Shufan Li, Yi Xin, Xiangtai Li, Molei Tao, Aditya Grover, Ming-Hsuan Yang<br>
+            <em>Technical Report 2025</em><br>
+            <a href="https://arxiv.org/abs/2510.20668">[Paper]</a>
+            <a href="https://github.com/M-E-AGI-Lab/Awesome-World-Models">[GitHub]</a>
+            <a href="https://mp.weixin.qq.com/s/i2HNtAZrdgSe5-cM9KHEJg">[Media_Report_CN]</a>
+            <a href="https://www.youtube.com/watch?v=07NQQRs2jFM">[YouTube_EN]</a>
+            <a href="https://www.youtube.com/watch?v=ZfReAetf8xk">[YouTube_KO]</a><br>
+            A Hitchhiker’s guide for those who want to build worlds. We follow one clear road: from early masked models, to unified architectures that share a single paradigm, then to interactive generative models, and finally to memory-augmented systems that sustain consistent worlds over time.
+        </div>
 
+        <div class="paper-item pub-extra">
+            <b>Lumina-DiMOO: An Omni Diffusion Large Language Model for Multi-Modal Generation and Understanding</b><br>
+            Yi Xin, ..., <strong>Jinbin Bai</strong>, ... (Alpha VLLM Team)<br>
+            <em>International Journal of Computer Vision (<strong>IJCV</strong>), 2026</em><br>
+            <a href="https://arxiv.org/abs/2510.06308">[Paper]</a>
+            <a href="https://huggingface.co/Alpha-VLLM/Lumina-DiMOO">[Model]</a>
+            <a href="https://github.com/Alpha-VLLM/Lumina-DiMOO">[Code]</a><br>
+            Lumina-DiMOO is a unified masked diffusion model that can not only generate high-resolution images, but also support multimodal capabilities including text-to-image, image-to-image, and image understanding. SOTA performance with novel application <b>Interactive Retouching</b>!
+        </div>
 
-     <table
-                        style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
+        <div class="paper-item">
+            <b>Muddit: Liberating Generation Beyond Text-to-Image with a Unified Discrete Diffusion Model</b><br>
+            Qingyu Shi*, <strong>Jinbin Bai*</strong>, Zhuoran Zhao, Wenhao Chai, Kaidong Yu, Jianzong Wu, Yunhai Tong, Xiangtai Li, Xuelong Li, Shuicheng Yan (* denotes equal contribution)<br>
+            <em>International Conference on Learning Representations (<strong>ICLR</strong>) 2026</em><br>
+            <a href="https://arxiv.org/abs/2505.23606">[Paper]</a>
+            <a href="https://huggingface.co/MeissonFlow/Muddit">[Model]</a>
+            <a href="https://github.com/M-E-AGI-Lab/Muddit">[Code]</a>
+            <a href="https://mp.weixin.qq.com/s/o2xdStDncNU6ey-EPmm0zQ">[Media_Report_CN]</a><br>
+            Muddit (Official Meissonic II) is a unified masked diffusion model that can not only generate high-resolution images, but support multimodal capabilities including text-to-image, image-to-text, and VQA. We verified one unified model can be trained from visual prior learned by Meissonic!
+        </div>
 
-                        <tbody>
-                            <tr style="border-width: 1px">
-                                <!-- <td style="border: 0px; padding: 20px">
-                                    <img src="paper/Prism.png" alt="guide"
-                                       style=" width: 100px; margin-top: 8px">
-                                </td> -->
-                                <td style="border: 0px; padding: 20px">
-                                    <div class="table-responsive">
-                                        <table style="width: 100%;" class="table">
-                                            <tbody>
-                                                <tr>
-                                                    <td style="width: 100%; text-align: left; border: 0px">
-                                                        <p>
-                                                            <br>
-                                                            <b>Prism: Efficient Test-Time Scaling via Hierarchical Search and Self-Verification for Discrete Diffusion Language Models</b>
-                                                            <br>
-                                                            <strong>Jinbin Bai</strong>, Yixuan Li, Yuchen Zhu, Yi Xin, Qingyu Shi, Aosong Feng, Xiaohong Liu, Molei Tao, Jianru Xue, Xiangtai Li, Ming-Hsuan Yang
-                                                            <br>
-                                                            <em>International Conference on Machine Learning (<strong>ICML</strong>) 2026</em>
-                                                            <br>
-                                                            <a href="https://arxiv.org/abs/2602.01842">[Paper]</a>
-                                                            <a
-                                                            href="https://github.com/viiika/Prism">[Code]</a>
-                                                            <a
-                                                            href="https://mp.weixin.qq.com/s/ADd96lqUpkKYRyeBUk4GUA">[Media_Report_CN]</a>     
-                                                            <br>
-                                                            An efficient test-time-scaling method by pruning with self-verifier and branching with remasking for masked diffusion models to unlock their full generative potential. Works well for both image generation and text generation!
-                                                            <br>
-                                                        </p>
-                                                    </td>
-                                                    <td style="width: 10px;border: 0px">
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
+        <div class="paper-item paper-with-image">
+            <img src="paper/Meissonic.png" alt="Meissonic" class="paper-thumb">
+            <div>
+            <b>Meissonic: Revitalizing Masked Generative Transformers for Efficient High-Resolution Text-to-Image Synthesis</b><br>
+            <strong>Jinbin Bai</strong>, Tian Ye, Wei Chow, Enxin Song, Xiangtai Li, Zhen Dong, Lei Zhu, Shuicheng Yan<br>
+            <em>International Conference on Learning Representations (<strong>ICLR</strong>) 2025</em><br>
+            <a href="https://arxiv.org/abs/2410.08261">[Paper]</a>
+            <a href="https://huggingface.co/MeissonFlow/Meissonic">[Model]</a>
+            <a href="https://github.com/viiika/Meissonic">[Code]</a>
+            <a href="https://huggingface.co/spaces/MeissonFlow/meissonic">[Demo]</a>
+            <a href="https://discord.com/channels/1305165461192966166/1305165622258303016">[Discord_Discussion]</a>
+            <a href="https://www.youtube.com/watch?v=PlmifElhr6M">[Tutorial_EN]</a>
+            <a href="https://www.youtube.com/watch?v=rJDrf49wF64">[Tutorial_JA]</a>
+            <a href="https://mp.weixin.qq.com/s/0FULkgOeAyLnwR-u4AL1-A">[Media_Report_CN1]</a>
+            <a href="https://mp.weixin.qq.com/s/pYZxK3OFV8CH4VQET4_rLg">[Media_Report_CN2]</a><br>
+            Meissonic is a text-to-image masked diffusion model that can generate high-resolution images. It is designed to run on consumer graphics cards. The left figure is generated by Meissonic.
+            </div>
+        </div>
 
-                    </table>
+        <div class="paper-item pub-extra">
+            <b>Integrating View Conditions for Image Synthesis</b><br>
+            <strong>Jinbin Bai</strong>, Zhen Dong, Aosong Feng, Xiao Zhang, Kaicheng Zhou<br>
+            <em>International Joint Conferences on Artificial Intelligence (<strong>IJCAI</strong>) 2024</em><br>
+            <a href="https://arxiv.org/abs/2310.16002">[Paper]</a>
+        </div>
 
-    <table
-                        style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
-
-                        <tbody>
-                            <tr style="border-width: 1px">
-                                
-                                <td style="border: 0px; padding: 20px">
-                                    <div class="table-responsive">
-                                        <table style="width: 100%;" class="table">
-                                            <tbody>
-                                                <tr>
-                                                    <td style="width: 100%; text-align: left; border: 0px">
-                                                        <p>
-                                                            <br>
-                                                            <b>From Masks to Worlds: A Hitchhiker’s Guide to World Models</b>
-                                                            <br>
-                                                            <strong>Jinbin Bai</strong>, Yu Lei, Hecong Wu, Yuchen Zhu, Shufan Li, Yi Xin, Xiangtai Li, Molei Tao, Aditya Grover, Ming-Hsuan Yang
-                                                            <br>
-                                                            <em>Technical Report 2025</em>
-                                                            <br>
-                                                            <a href="https://arxiv.org/abs/2510.20668">[Paper]</a>
-                                                            <a
-                                                            href="https://github.com/M-E-AGI-Lab/Awesome-World-Models">[GitHub]</a>
-                                                            <a
-                                                            href="https://mp.weixin.qq.com/s/i2HNtAZrdgSe5-cM9KHEJg">[Media_Report_CN]</a>
-                                                            <a href="https://www.youtube.com/watch?v=07NQQRs2jFM">[YouTube_EN]</a>
-                                                            <a href="https://www.youtube.com/watch?v=ZfReAetf8xk">[YouTube_KO]</a>
-
-                                                            
-                                                            <br>
-                                                            A Hitchhiker’s guide for those who want to build worlds. We follow one clear road: from early masked models, to unified architectures that share a single paradigm, then to interactive generative models, and finally to memory-augmented systems that sustain consistent worlds over time. 
-                                                            <br>
-                                                        </p>
-                                                    </td>
-                                                    <td style="width: 10px;border: 0px">
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-
-    <table style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
-
-        <tbody>
-            <tr style="border-width: 1px">
-                
-                <td style="border: 0px; padding: 20px">
-                    <div class="table-responsive">
-                        <table style="width: 100%;" class="table">
-                            <tbody>
-                                <tr>
-                                    <td style="width: 100%; text-align: left; border: 0px">
-                                        <p>
-                                            <br>
-                                            <b>Lumina-DiMOO: An Omni Diffusion Large Language Model for Multi-Modal
-                                                Generation and Understanding</b>
-                                            <br>
-                                            Yi Xin, ..., <strong>Jinbin Bai</strong>, ... (Alpha VLLM Team)
-                                            <br>
-                                            <em>Technical Report 2025</em>
-                                            <br>
-                                            <a href="https://arxiv.org/abs/2510.06308">[Paper]</a>
-                                            <a href="https://huggingface.co/Alpha-VLLM/Lumina-DiMOO">[Model]</a>
-                                            <a href="https://github.com/Alpha-VLLM/Lumina-DiMOO">[Code]</a>
-
-
-                                            <br>
-                                            Lumina-DiMOO is a unified masked diffusion model that can not only
-                                            generate high-resolution images, but also support multimodal capabilities
-                                            including text-to-image, image-to-image, and image understanding. SOTA performance with novel application <b>Interactive Retouching</b>!
-                                            <br>
-                                        </p>
-                                    </td>
-                                    <td style="width: 10px;border: 0px">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-
-    </table>
-
-    <table style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
-
-        <tbody>
-            <tr style="border-width: 1px">
-
-                <td style="border: 0px; padding: 20px">
-                    <div class="table-responsive">
-                        <table style="width: 100%;" class="table">
-                            <tbody>
-                                <tr>
-                                    <td style="width: 100%; text-align: left; border: 0px">
-                                        <p>
-                                            <br>
-                                            <b>Muddit: Liberating Generation Beyond Text-to-Image with a Unified Discrete Diffusion Model</b>
-                                            <br>
-                                            Qingyu Shi*, <strong>Jinbin Bai*</strong>, Zhuoran Zhao, Wenhao Chai, Kaidong Yu, Jianzong Wu, Yunhai Tong, Xiangtai Li, Xuelong Li, Shuicheng Yan (* denotes equal contribution)
-                                            <br>
-                                            <em>International Conference on Learning Representations (<strong>ICLR</strong>) 2026</em>
-                                            <br>
-                                            <a href="https://arxiv.org/abs/2505.23606">[Paper]</a>
-                                            <a href="https://huggingface.co/MeissonFlow/Muddit">[Model]</a>
-                                            <a href="https://github.com/M-E-AGI-Lab/Muddit">[Code]</a>
-                                            <a href="https://mp.weixin.qq.com/s/o2xdStDncNU6ey-EPmm0zQ">[Media_Report_CN]</a>
-                                            
-
-
-                                            <br>
-                                            Muddit (offical Meissonic II) is a unified masked diffusion model that can not only
-                                            generate high-resolution images, but support multimodal capabilities
-                                            including text-to-image, image-to-text, and VQA. We verified one unified model can be trained from visual prior learned by Meissonic!
-                                            <br>
-                                        </p>
-                                    </td>
-                                    <td style="width: 10px;border: 0px">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-
-    </table>
-
-     <table style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
-
-        <tbody>
-            <tr style="border-width: 1px">
-                <td style="border: 0px; padding: 20px">
-                    <div class="table-responsive">
-                        <table style="width: 100%;" class="table">
-                            <tbody>
-                                <tr>
-                                    <td style="width: 100%; text-align: left; border: 0px">
-                                        <p>
-                                            <br>
-                                            <b>HumanEdit: A High-Quality Human-Rewarded Dataset for Instruction-based Image Editing</b>
-                                            <br>
-                                            <strong>Jinbin Bai</strong>, Wei Chow, Ling Yang, Xiangtai Li, Juncheng Li, Hanwang Zhang, Shuicheng Yan
-                                            <br>
-                                            <em>The IEEE/CVF Conference on Computer Vision and Pattern Recognition (<strong>CVPR</strong>) 2025 AI for Content Creation (<strong>AI4CC</strong>) Workshop</em>
-                                            <br>
-                                            <a href="https://arxiv.org/abs/2412.04280">[Paper]</a>
-                                            <a href="https://huggingface.co/datasets/BryanW/HumanEdit">[Dataset]</a>
-                                            <a href="https://github.com/viiika/HumanEdit">[Code]</a>
-                                            <br>
-                                            HumanEdit is a high-quality, human-rewarded dataset specifically designed for instruction-guided image editing, enabling precise and diverse image manipulations through open-form language instructions
-                                            <br>
-                                        </p>
-                                    </td>
-                                    <td style="width: 10px;border: 0px">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-
-    </table>
-
-    <table style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
-
-        <tbody>
-            <tr style="border-width: 1px">
-                <td style="border: 0px; padding: 20px">
-                    <img src="paper/Meissonic.png" alt="Meissonic" style="height: 100px; width: 100px; margin-top: 8px">
-                </td>
-                <td style="border: 0px; padding: 20px">
-                    <div class="table-responsive">
-                        <table style="width: 100%;" class="table">
-                            <tbody>
-                                <tr>
-                                    <td style="width: 100%; text-align: left; border: 0px">
-                                        <p>
-                                            <br>
-                                            <b>Meissonic: Revitalizing Masked Generative Transformers for Efficient
-                                                High-Resolution Text-to-Image Synthesis</b>
-                                            <br>
-                                            <strong>Jinbin Bai</strong>, Tian Ye, Wei Chow, Enxin Song, Xiangtai Li, Zhen Dong, Lei Zhu, Shuicheng Yan
-                                            <br>
-                                            <em>International Conference on Learning Representations (<strong>ICLR</strong>) 2025</em>
-                                            <br>
-                                            <a href="https://arxiv.org/abs/2410.08261">[Paper]</a>
-                                            <a href="https://huggingface.co/MeissonFlow/Meissonic">[Model]</a>
-                                            <a href="https://github.com/viiika/Meissonic">[Code]</a>
-                                            <a href="https://huggingface.co/spaces/MeissonFlow/meissonic">[Demo]</a>
-                                            <a
-                                                href="https://discord.com/channels/1305165461192966166/1305165622258303016">[Discord_Discussion]</a>
-                                            <a href="https://www.youtube.com/watch?v=PlmifElhr6M">[Toturial_EN]</a>
-                                            <a href="https://www.youtube.com/watch?v=rJDrf49wF64">[Toturial_JA]</a>
-                                            <a
-                                                href="https://mp.weixin.qq.com/s/0FULkgOeAyLnwR-u4AL1-A">[Media_Report_CN1]</a>
-                                            <a
-                                                href="https://mp.weixin.qq.com/s/pYZxK3OFV8CH4VQET4_rLg">[Media_Report_CN2]</a>
-
-                                            <br>
-                                            Meissonic is a text-to-image masked diffusion model that can generate
-                                            high-resolution images. It is designed to run on consumer graphics cards.
-                                            The left figure is generated by Meissonic.
-                                            <br>
-                                        </p>
-                                    </td>
-                                    <td style="width: 10px;border: 0px">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </td>
-            </tr>
-        </tbody>
-
-    </table>
-
-         <table
-                        style="width: 100%; margin-left:auto;margin-right:auto; border-width: 0px; border-spacing: 0px;">
-
-                        <tbody>
-                            <tr style="border-width: 1px">
-                                <!-- <td style="border: 0px; padding: 20px">
-                                    <img src="paper/Prism.png" alt="guide"
-                                       style=" width: 100px; margin-top: 8px">
-                                </td> -->
-                                <td style="border: 0px; padding: 20px">
-                                    <div class="table-responsive">
-                                        <table style="width: 100%;" class="table">
-                                            <tbody>
-                                                <tr>
-                                                    <td style="width: 100%; text-align: left; border: 0px">
-                                                        <p>
-                                                            <br>
-                                                            <b>Integrating View Conditions for Image Synthesis</b>
-                                                            <br>
-                                                            <strong>Jinbin Bai</strong>, Zhen Dong, Aosong Feng, Xiao Zhang, Kaicheng Zhou
-                                                            <br>
-                                                            <em>International Joint Conferences on Artificial Intelligence (<strong>IJCAI</strong>) 2024</em>
-                                                            <br>
-                                                            <a href="https://arxiv.org/abs/2310.16002">[Paper]</a>
-                                                            
-
-                                                            
-                                                            <!-- <br>
-                                                            
-                                                            <br> -->
-                                                        </p>
-                                                    </td>
-                                                    <td style="width: 10px;border: 0px">
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-
-                    </table>
+    </div>
 
 
     <h2>Miscellaneous</h2>
     <ul class="misc-list">
-        <li>Jinbin is a huge fan of Cities: Skylines and he loves designing and simulating cities. He've attended World Cities Summit (WCS) 2024 Conference! Also, Jinbin dreams of designing a game like Free Guy.</li>
-        <li>Jinbin enjoys traveling and has visited 21 countries.</li>
-        <li>Jinbin enjoys walking on the beach.</li>
+        <li>Jinbin is a huge fan of Cities: Skylines and he loves designing and simulating cities. He has attended World Cities Summit (WCS) 2024 Conference! Also, Jinbin dreams of designing a game like Free Guy.</li>
+        <li>Jinbin enjoys traveling and has visited 22 countries.</li>
         <li>Jinbin founded and leads <a href="https://huggingface.co/MeissonFlow">MeissonFlow Research</a> for developing next-generation paradigms in generative modeling.</li>
     </ul>
 
@@ -919,6 +656,19 @@
                 button.textContent = 'Show More';
             }
         }
+
+        (function setupPubToggle() {
+            const list = document.getElementById('pubList');
+            const button = document.getElementById('pubToggle');
+            const heading = document.getElementById('pubHeading');
+
+            button.addEventListener('click', function () {
+                const showAll = list.classList.toggle('show-all');
+                button.textContent = showAll ? 'Show selected works' : 'Show all works';
+                button.setAttribute('aria-expanded', String(showAll));
+                heading.textContent = showAll ? 'Publications' : 'Selected Publications';
+            });
+        })();
 
         (function setupThemeToggle() {
             const toggleButton = document.getElementById('themeToggle');
